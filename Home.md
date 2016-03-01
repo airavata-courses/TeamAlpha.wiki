@@ -26,7 +26,7 @@ Password is hashed and stored in database. We have implemented spring security f
 
 To make use of SSL server.xml file of the tomcat server need to be updated.
 We need to add following connector to the file.
-<Connector SSLEnabled="true" clientAuth="false" keystoreFile="path to keystore file" keystorePass="airavata" maxThreads="150" port="8443" protocol="org.apache.coyote.http11.Http11NioProtocol" scheme="https" secure="true" sslProtocol="TLS"/>
+&lt;Connector SSLEnabled="true" clientAuth="false" keystoreFile="path to keystore file" keystorePass="airavata" maxThreads="150" port="8443" protocol="org.apache.coyote.http11.Http11NioProtocol" scheme="https" secure="true" sslProtocol="TLS"/&gt;
 
 Creating keystore:
 (Windows)"%JAVA_HOME%\bin\keytool" -genkey -alias tomcat -keyalg RSA
