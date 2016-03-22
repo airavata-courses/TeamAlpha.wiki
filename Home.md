@@ -19,10 +19,12 @@ for more instructions go to: https://help.ubuntu.com/community/PostgreSQL or htt
 After database is setup:
 
 1. Check if user 'postgres' exits - 
-   sudo -u postgres psql postgres -c "select * from pg_user where usename = 'postgres';"
+
+       sudo -u postgres psql postgres -c "select * from pg_user where usename = 'postgres';"
 
 2. If user postgres does not exist then create it - 
-   createuser postgres;
+
+       createuser postgres;
 
 3. Run the script present at - https://github.com/airavata-courses/TeamAlpha/blob/Milestone-3/Airavata_Remote_Job_Runner/db/airavata_ddl_20160321.sql
 
