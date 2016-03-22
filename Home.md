@@ -1,4 +1,4 @@
-Instructions for Milestone-3 execution:
+Instructions for Milestone-4 execution:
 
 PostgreSQL is needed to setup the database. The scripts are provided in db scripts folder. We need to install tomcat and run server on localhost. localhost:8080/Airavata_Remote_Job_Runner/login.htm
 
@@ -18,13 +18,20 @@ for more instructions go to: https://help.ubuntu.com/community/PostgreSQL or htt
 
 After database is setup:
 
-1. Run the script present at - https://github.com/airavata-courses/TeamAlpha/blob/Milestone-3/Airavata_Remote_Job_Runner/db/ddl_02282016.sql
+1. Check if user 'postgres' exits - 
+   sudo -u postgres psql postgres -c "select * from pg_user where usename = 'postgres';"
 
-2. Then run the script present at - https://github.com/airavata-courses/TeamAlpha/blob/Milestone-3/Airavata_Remote_Job_Runner/db/dml_02282016.sql
+2. If user postgres does not exist then create it - 
+   createuser postgres;
+
+3. Run the script present at - https://github.com/airavata-courses/TeamAlpha/blob/Milestone-3/Airavata_Remote_Job_Runner/db/airavata_ddl_20160321.sql
+
+4. Then run the script present at - https://github.com/airavata-courses/TeamAlpha/blob/Milestone-3/Airavata_Remote_Job_Runner/db/airavata_dml_20160321.sql
 
 ------------------------------------------------------------------------------------------------------------
 
 User Inputs : Below are the fields expected from users.
+This fields are present in the file present at : https://github.com/airavata-courses/TeamAlpha/blob/Milestone-4/Airavata_Remote_Job_Runner/src/main/resources/user_input.properties
 
 Property File: 
 private.key.path=path to the private key for which ssh is configured
@@ -42,9 +49,14 @@ user.job.remotefile.path=path to the directory on the server
 retry.time.interval=time interval for successive request to monitor job status(milliseconds) 
 
 default.retry.attempts=default number of attempts (changes as per the required time provided by the server)
+----------------------------------------------------------------------------------------------------------
+User Registration and Login:
 
-Login details: id: airavata password: aaa
+1. From the login page click on sign up
 
+2. Enter user name and password.
+
+3. Use this user to login to Airavata
 ----------------------------------------------------------------------------------------------------------
 
 Implementation Details:
