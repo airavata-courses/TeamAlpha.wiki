@@ -58,9 +58,13 @@ User Registration and Login:
 
 1. From the login page click on sign up
 
-2. Enter user name and password.
+2. Enter user name and password
 
 3. Use this user to login to Airavata
+
+4. Click Create a Job to Submit job to Clusters
+
+5. If you are submitting GROMACS job, you should upload (.trp) file in first upload field and (.gro) file in second upload field(This would be handled in future to take files in any order)
 
 ----------------------------------------------------------------------------------------------------------
 
