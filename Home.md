@@ -80,6 +80,3 @@ Only single user session is allowed, if the user tries to log in from another sy
 
 ---------------------------------------------------------------------------------------------------------------
 
-Future development:
-
-Next milestone we will have database for all submitted jobs. As of now only jobs whose status is available on server are displayed in datatable. Next time we will have details of all submitted jobs since the beginning. Currently we have not added any validations for file upload. Next time we will have validations on type of file to be uploaded. The output file names are hardcoded as of now. We will append job ids for the same once we maintain database.
