@@ -6,13 +6,13 @@ PostgreSQL is needed to setup the database. The scripts are provided in db scrip
 
 Installing and Setup the Databse:
 
-1. Open terminal
+    Open terminal
 
-2. sudo apt-get install postgresql-client
+    sudo apt-get install postgresql-client
 
-3. sudo apt-get install postgresql postgresql-contrib
+    sudo apt-get install postgresql postgresql-contrib
 
-4. sudo apt-get install pgadmin3
+    sudo apt-get install pgadmin3
 
 for more instructions go to: https://help.ubuntu.com/community/PostgreSQL or http://www.postgresql.org/download/macosx/ for mac
 
@@ -35,6 +35,7 @@ User Inputs : Below are the fields expected from users.
 This fields are present in the file present at : https://github.com/airavata-courses/TeamAlpha/blob/Milestone-4/Airavata_Remote_Job_Runner/src/main/resources/user_input.properties
 
 Property File: 
+
     private.key.path=path to the private key for which ssh is configured
 
     private.key.passphrase=pass phrase for the key if set 
@@ -64,7 +65,7 @@ Implementation Details:
 
 Password is hashed and stored in database. We have implemented spring security for user management and for secure communication we used SSL.
 
-To make use of SSL server.xml file of the tomcat server need to be updated. We need to add following connector to the file.\n <Connector SSLEnabled="true" clientAuth="false" keystoreFile="path to keystore file" keystorePass="airavata" maxThreads="150" port="8443" protocol="org.apache.coyote.http11.Http11NioProtocol" scheme="https" secure="true" sslProtocol="TLS"/>
+To make use of SSL(This is optional) server.xml file of the tomcat server need to be updated. We need to add following connector to the file.\n <Connector SSLEnabled="true" clientAuth="false" keystoreFile="path to keystore file" keystorePass="airavata" maxThreads="150" port="8443" protocol="org.apache.coyote.http11.Http11NioProtocol" scheme="https" secure="true" sslProtocol="TLS"/>
 
 Creating keystore: (Windows)"%JAVA_HOME%\bin\keytool" -genkey -alias tomcat -keyalg RSA -keystore \path\to\my\keystore (Linux) $JAVA_HOME/bin/keytool -genkey -alias tomcat -keyalg RSA -keystore /path/to/my/keystore /path/to/my/keystore should be same as the one given in server.xml file.
 
