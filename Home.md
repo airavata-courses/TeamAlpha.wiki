@@ -31,24 +31,25 @@ After database is setup:
 ------------------------------------------------------------------------------------------------------------
 
 User Inputs : Below are the fields expected from users.
+
 This fields are present in the file present at : https://github.com/airavata-courses/TeamAlpha/blob/Milestone-4/Airavata_Remote_Job_Runner/src/main/resources/user_input.properties
 
 Property File: 
-private.key.path=path to the private key for which ssh is configured
+    private.key.path=path to the private key for which ssh is configured
 
-private.key.passphrase=pass phrase for the key if set 
+    private.key.passphrase=pass phrase for the key if set 
 
-user.name=username 
+    user.name=username 
 
-user.job.file.path=path to the directory where job file is kept 
+    user.job.file.path=path to the directory where job file is kept 
 
-user.job.file.name=job file name 
+    user.job.file.name=job file name 
 
-user.job.remotefile.path=path to the directory on the server 
+    user.job.remotefile.path=path to the directory on the server 
 
-retry.time.interval=time interval for successive request to monitor job status(milliseconds) 
+    retry.time.interval=time interval for successive request to monitor job status(milliseconds) 
 
-default.retry.attempts=default number of attempts (changes as per the required time provided by the server)
+    default.retry.attempts=default number of attempts (changes as per the required time provided by the server)
 ----------------------------------------------------------------------------------------------------------
 User Registration and Login:
 
