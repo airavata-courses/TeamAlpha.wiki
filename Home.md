@@ -61,6 +61,7 @@ User Registration and Login:
 2. Enter user name and password.
 
 3. Use this user to login to Airavata
+
 ----------------------------------------------------------------------------------------------------------
 
 Implementation Details:
