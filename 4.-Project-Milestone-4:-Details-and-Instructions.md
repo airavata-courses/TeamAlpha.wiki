@@ -28,7 +28,15 @@ After database is setup:
 
 3. Run the script present at - https://github.com/airavata-courses/TeamAlpha/blob/Milestone-3/Airavata_Remote_Job_Runner/db/airavata_ddl_20160321.sql
 
+Runt the script using following coommand - 
+
+    sudo -u postgres psql postgres -a -f [PATH_OF_SQL_FILE]
+
 4. Then run the script present at - https://github.com/airavata-courses/TeamAlpha/blob/Milestone-3/Airavata_Remote_Job_Runner/db/airavata_dml_20160321.sql
+
+Runt the script using following coommand - 
+
+    sudo -u postgres psql postgres -a -f [PATH_OF_SQL_FILE]
 
 ------------------------------------------------------------------------------------------------------------
 
