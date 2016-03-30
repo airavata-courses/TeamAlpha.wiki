@@ -82,7 +82,7 @@ How to run:
 
     2. Run the server from eclipse
 
-    3.Open browser and visit "http://localhost:8080/Airavata_Remote_Job_Runner/login.htm"
+    3. Open browser and visit "http://localhost:8080/Airavata_Remote_Job_Runner/login.htm"
 
     4. Click 'Add Job'
 
