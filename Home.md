@@ -76,13 +76,52 @@ User Registration and Login:
 
 ----------------------------------------------------------------------------------------------------------
 
+How to run:
+
+    1. Replace path of private key in user_input.properties file present in 'resources' folder
+
+    2. Run the server from eclipse
+
+    3.Open browser and visit "http://localhost:8080/Airavata_Remote_Job_Runner/login.htm"
+
+    4. Click 'Add Job'
+
+    5. Select Job Type, Host Type, and if you chose GROMACS job, you should upload (.trp) file in first upload field and (.gro) file in second upload field
+
+    6. Click Submit Job
+
+    7. Cancel button would appear in action column unless job is completed
+
+Refresh the page to check the most recent status if the jobs. [In future we would push the status updates to the client]
+
+Deploy using a War file:
+
+Install tomcat 7 server
+
+    1. Generate WAR file using Maven Build option in Eclipse 
+
+    2. WAR would be generated in target folder of your projects working directory
+
+    3. Move this war file to %TOMCAT_ROOT%/webapps/
+
+    4. Start the server
+
+-----------------------------------------------------------------------------------------------------------
 Implementation Details:
 
 Password is hashed and stored in database. We have implemented spring security for user management and for secure communication we used SSL.
 
-To make use of SSL(This is optional) server.xml file of the tomcat server need to be updated. We need to add following connector to the file.\n <Connector SSLEnabled="true" clientAuth="false" keystoreFile="path to keystore file" keystorePass="airavata" maxThreads="150" port="8443" protocol="org.apache.coyote.http11.Http11NioProtocol" scheme="https" secure="true" sslProtocol="TLS"/>
+To make use of SSL(This is optional) server.xml file of the tomcat server need to be updated. We need to add following connector to the file.\n 
 
-Creating keystore: (Windows)"%JAVA_HOME%\bin\keytool" -genkey -alias tomcat -keyalg RSA -keystore \path\to\my\keystore (Linux) $JAVA_HOME/bin/keytool -genkey -alias tomcat -keyalg RSA -keystore /path/to/my/keystore /path/to/my/keystore should be same as the one given in server.xml file.
+    <Connector SSLEnabled="true" clientAuth="false" keystoreFile="path to keystore file" keystorePass="airavata"  maxThreads="150" port="8443" protocol="org.apache.coyote.http11.Http11NioProtocol" scheme="https" secure="true"  sslProtocol="TLS"/>
+
+Creating keystore: 
+
+    (Windows)"%JAVA_HOME%\bin\keytool" -genkey -alias tomcat -keyalg RSA -keystore \path\to\my\keystore 
+    
+    (Linux) $JAVA_HOME/bin/keytool -genkey -alias tomcat -keyalg RSA -keystore /path/to/my/keystore 
+
+    /path/to/my/keystore should be same as the one given in server.xml file.
 
 Once logged in, the user can see all the submitted jobs list and their status. To submit a new job, user has to click on Create Job and supply the input fields and upload job file in case of PBS job The newly submitted job would be added to the data table and once it is complete, the output files (either error or output file) will be available for download. Output file is downloaded if the job executes successfully and error file would be downloaded in case the job did not execute properly.
 
