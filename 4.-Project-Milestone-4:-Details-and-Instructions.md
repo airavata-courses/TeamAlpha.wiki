@@ -38,6 +38,18 @@ Runt the script using following coommand -
 
     sudo -u postgres psql postgres -a -f [PATH_OF_SQL_FILE]
 
+
+Now you will have to provide your username and password for database server in applicationContext.xml:
+
+Go to
+   
+    Airavata_Remote_Job_Runner/WebContent/WEB-INF/spring/application_servlets/applicationContext.xml
+
+    Search for '<bean id="dataSource" class="org.springframework.jdbc.datasource.DriverManagerDataSource">'
+
+    Replace the existing username and password with your username and password.(Note: Kindly use 'postgres' user)
+
+
 ------------------------------------------------------------------------------------------------------------
 
 User Inputs : Below are the fields expected from users.
