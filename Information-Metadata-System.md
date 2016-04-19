@@ -28,4 +28,4 @@
 
 The database diagram for this information metadata system is as follows:
 
-
+![Class Diagram](https://github.com/airavata-courses/TeamAlpha/blob/master/classDiagramAiravata.png)
