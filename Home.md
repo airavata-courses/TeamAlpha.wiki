@@ -1,56 +1,111 @@
-Instructions for Milestone-4 execution:
+SSH to your VM
 
-PostgreSQL is needed to setup the database. The scripts are provided in db scripts folder. We need to install tomcat and run server on localhost. localhost:8080/Airavata_Remote_Job_Runner/login.htm
+Install apache tomcat on the VM  
 
---------------------------------------------------------------------------------------------------------------
+     sudo apt-get install openjdk-7-jdk  
+     wget http://mirrors.ibiblio.org/apache/tomcat/tomcat-7/v7.0.68/bin/apache-tomcat-7.0.68.tar.gz  
+     tar xvf apache-tomcat-7.0.68.tar.gz  
+     rm -rf apache-tomcat-7.0.68.tar.gz  
+     sudo mv apache-tomcat-7.0.68 /opt/
 
-Installing and Setup the Databse:
+Deploy Jenkins  
 
-    Open terminal
+    sudo wget http://mirrors.jenkins-ci.org/war-stable/latest/jenkins.war  
+    sudo mv jenkins.war /opt/apache-tomcat-7.0.68/webapps/  
+    sudo sh /opt/apache-tomcat-7.0.68/bin/startup.sh
 
-    sudo apt-get install postgresql-client
+Install git and maven on VM  
 
-    sudo apt-get install postgresql postgresql-contrib
+    sudo apt-get install git  
+    sudo apt-get install maven
 
-    sudo apt-get install pgadmin3
+----------------------------------------------------------------------------------------------------------
 
-for more instructions go to: https://help.ubuntu.com/community/PostgreSQL or http://www.postgresql.org/download/macosx/ for mac
+Configure Jenkins
+	
+    a) Download required plugins
+	
+	Open your browser and visit http://{IP_OF_YOUR_VM}:8080/jenkins/
 
-After database is setup:
+	Click on 'Manage Jenkins' -> 'Manage Plugins' -> 'Available' tab
 
-1. Check if user 'postgres' exits - 
+![](https://github.com/airavata-courses/TeamAlpha/blob/master/Airavata_Remote_Job_Runner/Instructions/plugins.png)
 
-       sudo -u postgres psql postgres -c "select * from pg_user where usename = 'postgres';"
+    Install following plugins
+	 
+     i. Github Plugin 
+    ii. Deploy to container Plugin
 
-2. If user postgres does not exist then create it - 
+    Restart Jenkins
 
-       createuser postgres;
+    b) Enter your private key passphrase
 
-3. Run the script present at - https://github.com/airavata-courses/TeamAlpha/blob/Milestone-3/Airavata_Remote_Job_Runner/db/airavata_ddl_20160321.sql
+    Click on 'Manage Jenkins' -> 'Configure System' then Enter your private key passphrase in CVS section
 
-Runt the script using following coommand - 
+![](https://github.com/airavata-courses/TeamAlpha/blob/master/Airavata_Remote_Job_Runner/Instructions/privatekey_passphrase.png)
 
-    sudo -u postgres psql postgres -a -f [PATH_OF_SQL_FILE]
+    c) Store your github credentials
 
-4. Then run the script present at - https://github.com/airavata-courses/TeamAlpha/blob/Milestone-3/Airavata_Remote_Job_Runner/db/airavata_dml_20160321.sql
+   	Click on 'Manage Jenkins' -> 'Manage Credentials', Then select 'Add Credentials' -> 'Username and Password'. Save your github login id and password.
 
-Runt the script using following coommand - 
+![](https://github.com/airavata-courses/TeamAlpha/blob/master/Airavata_Remote_Job_Runner/Instructions/GitHub.png)
 
-    sudo -u postgres psql postgres -a -f [PATH_OF_SQL_FILE]
+---------------------------------------------------------------------------------------------------------
 
+Create Job to auto-deploy on git commit
+	
+	Click on 'New Item' -> 'Freestyle Project' then click Ok
 
-Now you will have to provide your username and password for database server in applicationContext.xml:
+	Select 'git' in 'Source Code Management' section, and enter repository path and select your github credentials
 
-Go to
-   
-    Airavata_Remote_Job_Runner/WebContent/WEB-INF/spring/application_servlets/applicationContext.xml
+![](https://github.com/airavata-courses/TeamAlpha/blob/master/Airavata_Remote_Job_Runner/Instructions/Repository.png)
 
-    Search for '<bean id="dataSource" class="org.springframework.jdbc.datasource.DriverManagerDataSource">'
+	Check 'Build when a change is pushed to GitHub' in Build Triggers section
 
-    Replace the existing username and password with your username and password.(Note: Kindly use 'postgres' user)
+![](https://github.com/airavata-courses/TeamAlpha/blob/master/Airavata_Remote_Job_Runner/Instructions/Trigger.png)
 
+	In Build Section -> Click on 'Add Build Step' -> 'invoke top-level maven targets' and enter 'clean install' in Goal text field. Then Click on advanced tab, then enter 'Airavata_Remote_Job_Runner/pom.xml' in POM field
 
-------------------------------------------------------------------------------------------------------------
+![](https://github.com/airavata-courses/TeamAlpha/blob/master/Airavata_Remote_Job_Runner/Instructions/maven build.png)
+
+	Again click on 'Add Build Step' -> select 'Execute Shell Script' & paste following content in the command field
+
+     sudo rm -rf /opt/scripts/
+     sudo mkdir /opt/scripts/
+     sudo cp Airavata_Remote_Job_Runner/db/airavata_ddl_20160321.sql /opt/scripts
+     sudo cp Airavata_Remote_Job_Runner/db/airavata_dml_20160321.sql /opt/scripts
+     sudo cp Airavata_Remote_Job_Runner/db/db_script.sh /opt/scripts
+     sudo sh /opt/scripts/db_script.sh'
+
+![](https://github.com/airavata-courses/TeamAlpha/blob/master/Airavata_Remote_Job_Runner/Instructions/shell execution.png)
+
+	 Click on 'Add post-build action' -> Select 'Deploy war/ear to container'
+	 Enter 'Airavata_Remote_Job_Runner/target/Airavata_Remote_Job_Runner.war' in War file field
+
+	 Then click on 'Add Container' -> Select tomcat-7.X
+	 Now enter your tomcat manager username password.[tomcat manager user should have 'manager-script' role, you could add or change roles by editin tomcat-users.xml file present in your tomcat conf folder]. And enter IP of your VM as tomcat URL
+
+![](https://github.com/airavata-courses/TeamAlpha/blob/master/Airavata_Remote_Job_Runner/Instructions/tomcat user.png)
+
+	 Click Save
+
+----------------------------------------------------------------------------------------------------------
+
+Configure WebHook on github repo:
+
+    go to https://github.com/airavata-courses/TeamAlpha/settings/hooks
+    Click on edit Jenkins WebHook
+    Enter IP address of your VM instead of the one already present in the config
+
+![](https://github.com/airavata-courses/TeamAlpha/blob/master/Airavata_Remote_Job_Runner/Instructions/webhook.png)
+
+      Now whenever someone commits something on the git repository, application would be re-built and deployed.
+
+-----------------------------------------------------------------------------------------------------------
+
+- Finally do not forget to put public key of VM machine to your karst account.
+
+----------------------------------------------------------------------------------------------------------
 
 User Inputs : Below are the fields expected from users.
 
@@ -73,73 +128,3 @@ Property File:
     retry.time.interval=time interval for successive request to monitor job status(milliseconds) 
 
     default.retry.attempts=default number of attempts (changes as per the required time provided by the server)
-----------------------------------------------------------------------------------------------------------
-User Registration and Login:
-
-1. From the login page click on sign up
-
-2. Enter user name and password
-
-3. Use this user to login to Airavata
-
-4. Click Create a Job to Submit job to Clusters
-
-5. If you are submitting GROMACS job, you should upload (.trp) file in first upload field and (.gro) file in second upload field(This would be handled in future to take files in any order)
-
-----------------------------------------------------------------------------------------------------------
-
-How to run:
-
-    1. Replace path of private key in user_input.properties file present in 'resources' folder
-
-    2. Run the server from eclipse
-
-    3. Open browser and visit "http://localhost:8080/Airavata_Remote_Job_Runner/login.htm"
-
-    4. Click 'Add Job'
-
-    5. Select Job Type, Host Type, and if you chose GROMACS job, you should upload (.trp) file in first upload field and (.gro) file in second upload field
-
-    6. Click Submit Job
-
-    7. Cancel button would appear in action column unless job is completed
-
-Refresh the page to check the most recent status if the jobs. [In future we would push the status updates to the client]
-
-Deploy using a War file:
-
-Install tomcat 7 server
-
-    1. Generate WAR file using Maven Build option in Eclipse 
-
-    2. WAR would be generated in target folder of your projects working directory
-
-    3. Move this war file to %TOMCAT_ROOT%/webapps/
-
-    4. Start the server
-
------------------------------------------------------------------------------------------------------------
-Implementation Details:
-
-Password is hashed and stored in database. We have implemented spring security for user management and for secure communication we used SSL.
-
-To make use of SSL(This is optional) server.xml file of the tomcat server need to be updated. We need to add following connector to the file.\n 
-
-    <Connector SSLEnabled="true" clientAuth="false" keystoreFile="path to keystore file" keystorePass="airavata"  maxThreads="150" port="8443" protocol="org.apache.coyote.http11.Http11NioProtocol" scheme="https" secure="true"  sslProtocol="TLS"/>
-
-Creating keystore: 
-
-    (Windows)"%JAVA_HOME%\bin\keytool" -genkey -alias tomcat -keyalg RSA -keystore \path\to\my\keystore 
-    
-    (Linux) $JAVA_HOME/bin/keytool -genkey -alias tomcat -keyalg RSA -keystore /path/to/my/keystore 
-
-    /path/to/my/keystore should be same as the one given in server.xml file.
-
-Once logged in, the user can see all the submitted jobs list and their status. To submit a new job, user has to click on Create Job and supply the input fields and upload job file in case of PBS job The newly submitted job would be added to the data table and once it is complete, the output files (either error or output file) will be available for download. Output file is downloaded if the job executes successfully and error file would be downloaded in case the job did not execute properly.
-
-If the user does not perform any activity after log in for over 20 mins, the session ends and the account is logged out.
-
-Only single user session is allowed, if the user tries to log in from another system while one session is active, he would be logged out from the previous session
-
----------------------------------------------------------------------------------------------------------------
-
