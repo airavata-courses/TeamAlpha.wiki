@@ -11,8 +11,6 @@
 * job_details: This table has all job related details specific to a certain job.
 * airavata_user: This table holds all user specific details.
 * host: This table holds all server specific details.  
-***
-
   Master Data:
   * karst
   * bigred2
