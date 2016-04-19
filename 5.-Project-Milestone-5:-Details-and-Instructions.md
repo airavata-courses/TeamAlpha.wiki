@@ -48,7 +48,7 @@ Configure Jenkins
 
    	Click on 'Manage Jenkins' -> 'Manage Credentials', Then select 'Add Credentials' -> 'Username and Password'. Save your github login id and password.
 
-![](https://github.com/airavata-courses/TeamAlpha/blob/master/Airavata_Remote_Job_Runner/Instructions/GitHub.png)
+![](https://github.com/airavata-courses/TeamAlpha/blob/master/Airavata_Remote_Job_Runner/Instructions/Github.png)
 
 ---------------------------------------------------------------------------------------------------------
 
