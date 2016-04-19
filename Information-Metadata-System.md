@@ -1,4 +1,4 @@
-Our design includes five tables:
+**Our design includes five tables:**
 
 * job_details
 * airavata_user
@@ -6,7 +6,7 @@ Our design includes five tables:
 * job_status
 * job_type
 
-The description is as follows:
+**The description is as follows:**
 
 * job_details: This table has all job related details specific to a certain job.
 * airavata_user: This table holds all user specific details.
@@ -27,3 +27,5 @@ The description is as follows:
   * GROMACS
 
 The database diagram for this information metadata system is as follows:
+
+
