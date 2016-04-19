@@ -14,13 +14,13 @@
   Master Data:
   * karst
   * bigred2
-* job_status: This table holds the status details.  
+* job_status: holds status details.  
   Master Data:
   * Queued
   * Running
   * Completed
   * Cancelled
-* job_type: This table has all job types.   
+* job_type: holds all job types.   
   Master Data:
   * LAMMPS
   * GENERAL
