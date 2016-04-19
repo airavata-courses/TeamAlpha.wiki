@@ -20,7 +20,7 @@
   * Running
   * Completed
   * Cancelled
-* job_type: This table has details of all job types.   
+* job_type: This table has all job types.   
   Master Data:
   * LAMMPS
   * GENERAL
