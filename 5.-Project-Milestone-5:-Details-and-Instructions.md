@@ -38,13 +38,7 @@ Configure Jenkins
 
     Restart Jenkins
 
-    b) Enter your private key passphrase
-
-    Click on 'Manage Jenkins' -> 'Configure System' then Enter your private key passphrase in CVS section
-
-![](https://github.com/airavata-courses/TeamAlpha/blob/master/Airavata_Remote_Job_Runner/Instructions/privatekey_passphrase.png)
-
-    c) Store your github credentials
+    b) Store your github credentials
 
    	Click on 'Manage Jenkins' -> 'Manage Credentials', Then select 'Add Credentials' -> 'Username and Password'. Save your github login id and password.
 
